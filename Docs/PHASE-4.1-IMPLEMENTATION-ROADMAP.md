@@ -1,10 +1,20 @@
 # VELTRIX Phase 4.1 — Implementation Roadmap
 
-**Purpose:** Order implementation so the API and synthetic vertical slice can be built without waiting for a dashboard, provider account, or unapproved dealership policy. The roadmap describes future work; no code or tests were run for this planning task.
+**Purpose:** Order implementation so the API and synthetic vertical slice can be built without waiting for a dashboard, provider account, or unapproved dealership policy. The progress note below records the current repository state; later milestones remain planned work.
 
 ## Repository conventions
 
-Preserve the current `Docs/` path. Keep the seven operating directives unchanged. The repository currently has no application code or configuration files, and `execution/` and `clients/` are empty. Suggested future modules below are plans, not files created by this phase.
+Preserve the current `Docs/` path. Keep the seven operating directives unchanged. The repository now contains an initial React + TypeScript + Vite shell, a root `api/health.ts` Vercel Function, TypeScript/Vite/Vercel configuration, and environment parsing. `execution/` and `clients/` remain empty. Suggested future modules below are plans, not files created by this phase.
+
+## Milestone 1 progress — 2026-12-04
+
+- **Scaffold:** Present. `package.json` declares the React/Vite frontend, Zod environment validation, TypeScript, and Vercel CLI. `src/main.tsx`, `src/App.tsx`, `src/styles.css`, `api/health.ts`, and the TypeScript/Vite/Vercel configuration are present. `.env.example` contains only `APP_ENV=development`; `execution/` and `clients/` remain empty.
+- **Install/lockfile:** `npm install` completed with Node system certificate trust enabled and a workspace-local cache at `.tmp/npm-cache`; TLS verification remained enabled. `package-lock.json` is present. A subsequent reinstall repaired a corrupt Windows Lightning CSS optional binary. npm reported 4 high severity dependency advisories; no audit fix was applied.
+- **Typecheck/build:** `npm run typecheck` passed. `npm run build` passed and emitted the Vite production bundle.
+- **Frontend runtime:** `npm run dev` started successfully and the local root page returned HTTP 200.
+- **Health handler:** Direct Web API handler invocation returned `200` for GET and `405` with `Allow: GET` for POST. `/api/health` was not verified through Vercel's local runtime because `vercel dev` stopped with `[NOT_AUTHORIZED]` for the configured token. No deployment or production environment was created.
+- **Environment validation/bundle:** Empty configuration defaults to `APP_ENV=development`; an invalid value is rejected with an `APP_ENV` validation error. The production bundle contains no `APP_ENV`, `serverEnvironment`, or `process.env` references. Source inspection confirms the server-only module is not imported by frontend entrypoints.
+- **Completion:** The scaffold, typecheck, build, frontend startup, direct health handler, environment validation, and bundle check passed. Full Milestone 1 acceptance remains incomplete because the actual Vercel `/api/health` route could not be exercised locally without a valid Vercel CLI token.
 
 Proposed initial layout:
 
@@ -36,7 +46,7 @@ This is the simplest viable starting point because no queue vendor or volume req
 
 ## Milestones
 
-Each milestone includes implementation-time tests; tests are not run as part of this read-only planning phase. Synthetic fixtures and mocks are required unless a later approval explicitly covers a sandbox side effect.
+Each milestone includes implementation-time tests. Milestone 1 checks and results are summarized above; the tests listed for later milestones remain future acceptance work. Synthetic fixtures and mocks are required unless a later approval explicitly covers a sandbox side effect.
 
 ### 1. Project foundation and configuration
 
