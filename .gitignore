@@ -1,0 +1,23 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+
+# Temporary and generated files
+.tmp/
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
